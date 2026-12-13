@@ -1,0 +1,6 @@
+{
+  "name": "Asia Pacific Vis Pre Moot",
+  "description": "Comprehensive tournament management portal for the Asia Pacific Vis Pre Moot competition, featuring admin control, team registration, matchup matrices, judge scoring, and case materials.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

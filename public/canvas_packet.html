@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AIAC APAC Vis Pre-Moot 2027 — Canvas Application Packet (App Plan, System Instructions & Code)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f172a;
+      --accent: #b45309;
+      --accent-light: #fef3c7;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --bg-code: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text);
+      line-height: 1.6;
+      background-color: #f1f5f9;
+      font-size: 13.5px;
+    }
+
+    /* Top Floating Print / PDF Toolbar */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #0f172a;
+      color: white;
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      border-bottom: 2px solid var(--accent);
+    }
+
+    .toolbar-title {
+      font-family: 'Cinzel', serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #f8fafc;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 12px;
+    }
+
+    .btn {
+      appearance: none;
+      border: none;
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #d97706;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: #334155;
+      color: #f8fafc;
+    }
+
+    .btn-secondary:hover {
+      background: #475569;
+    }
+
+    /* Page Container */
+    .document-page {
+      max-width: 920px;
+      margin: 32px auto 60px;
+      background: white;
+      padding: 48px 56px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      border-radius: 8px;
+    }
+
+    /* Letterhead */
+    .letterhead {
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 20px;
+      margin-bottom: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .letterhead-title {
+      font-family: 'Cinzel', serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: 0.8px;
+    }
+
+    .letterhead-subtitle {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 2px;
+    }
+
+    .letterhead-meta {
+      font-size: 10px;
+      color: #64748b;
+      font-family: 'JetBrains Mono', monospace;
+      text-align: right;
+    }
+
+    /* Headings */
+    h1, h2, h3, h4 {
+      font-family: 'Cinzel', Georgia, serif;
+      color: var(--primary);
+      margin-top: 28px;
+      margin-bottom: 12px;
+      letter-spacing: 0.3px;
+    }
+
+    h1 {
+      font-size: 20px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    h2 {
+      font-size: 16px;
+      margin-top: 24px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h2::before {
+      content: '';
+      display: inline-block;
+      width: 4px;
+      height: 16px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    h3 {
+      font-size: 14px;
+      margin-top: 18px;
+    }
+
+    p {
+      margin-bottom: 12px;
+      color: #334155;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 24px;
+      font-size: 12px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      font-size: 10.5px;
+      letter-spacing: 0.5px;
+    }
+
+    tr:nth-child(even) td {
+      background: #fafafa;
+    }
+
+    /* Callout & Workflow boxes */
+    .callout {
+      background: #fffbeb;
+      border: 1px solid #fef3c7;
+      border-left: 4px solid var(--accent);
+      padding: 14px 18px;
+      border-radius: 6px;
+      margin: 18px 0;
+      font-size: 12.5px;
+    }
+
+    .callout-title {
+      font-weight: 700;
+      color: #92400e;
+      margin-bottom: 4px;
+    }
+
+    .workflow-step {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 12px;
+    }
+
+    .step-tag {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--accent);
+      letter-spacing: 0.5px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Code Blocks */
+    pre {
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      line-height: 1.5;
+      padding: 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin: 14px 0 20px;
+      border: 1px solid #1e293b;
+    }
+
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      background: #f1f5f9;
+      color: #b45309;
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .badge-primary { background: #dbeafe; color: #1e40af; }
+    .badge-success { background: #dcfce7; color: #166534; }
+    .badge-warning { background: #fef3c7; color: #92400e; }
+    .badge-danger { background: #fee2e2; color: #991b1b; }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 36px 0 24px;
+    }
+
+    /* Print Specific Styles */
+    @media print {
+      body {
+        background: white;
+        color: black;
+        font-size: 11pt;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .document-page {
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+        border-radius: 0;
+      }
+
+      pre {
+        background: #f8fafc !important;
+        color: #0f172a !important;
+        border: 1px solid #cbd5e1 !important;
+        white-space: pre-wrap !important;
+        page-break-inside: avoid;
+        font-size: 9pt;
+      }
+
+      table, tr, td, th {
+        page-break-inside: avoid;
+      }
+
+      h1, h2, h3 {
+        page-break-after: avoid;
+      }
+
+      .page-break {
+        page-break-before: always;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Action Toolbar (Hidden during print) -->
+  <div class="toolbar no-print">
+    <div class="toolbar-title">
+      AIAC APAC VIS PRE-MOOT 2027 — CANVAS DOCUMENT EXPORT
+    </div>
+    <div class="toolbar-actions">
+      <button onclick="window.print()" class="btn">
+        🖨️ Export / Print to PDF
+      </button>
+      <button onclick="downloadMarkdown()" class="btn btn-secondary">
+        📥 Save Markdown
+      </button>
+      <button onclick="window.close()" class="btn btn-secondary">
+        ✕ Close
+      </button>
+    </div>
+  </div>
+
+  <div class="document-page">
+    
+    <!-- Letterhead -->
+    <div class="letterhead">
+      <div>
+        <div class="letterhead-title">AIAC • ASIA PACIFIC VIS PRE-MOOT 2027</div>
+        <div class="letterhead-subtitle">Official System Architecture, Prompt Guidelines & Technical Code Packet</div>
+        <div style="font-size: 11px; color: #b45309; font-weight: 600; margin-top: 4px;">
+          Chairs: Director Example One & Director Example Two • Asian International Arbitration Centre (AIAC)
+        </div>
+      </div>
+      <div class="letterhead-meta">
+        <div>CANVAS PACKET REF: 2027-VPM-ARCH</div>
+        <div>DATE: OCTOBER 2026 / 2027</div>
+        <div>STATUS: OFFICIAL PRODUCTION SPEC</div>
+      </div>
+    </div>
+
+    <!-- DOCUMENT OVERVIEW -->
+    <div class="callout">
+      <div class="callout-title">DOCUMENT PURPOSE & USAGE</div>
+      This consolidated packet provides the complete engineering specifications, prompt instructions, and runnable code for the <strong>Asia Pacific Vis Pre-Moot 2027</strong> application. You can export this directly to a clean PDF via the top button (<strong>Ctrl+P / Save as PDF</strong>) or upload its sections into your Canvas tool.
+    </div>
+
+    <!-- ========================================== -->
+    <!-- SECTION 1: APP PLAN & ARCHITECTURAL SPECS  -->
+    <!-- ========================================== -->
+    <h1>SECTION 1: APP PLAN & ARCHITECTURAL SPECIFICATION</h1>
+    
+    <h2>1.1 Executive Summary</h2>
+    <p>
+      The <strong>Asia Pacific Vis Pre-Moot 2027 (AIAC APAC Vis Pre-Moot)</strong> platform is a full-lifecycle arbitral moot court management, scoring, and accreditation engine. Co-organised with the Asian International Arbitration Centre (AIAC) and chaired by Director Example One and Director Example Two, the system coordinates online preliminary rounds (Maxwell Chambers & Virtual Suites) and in-person knockout rounds at AIAC, Kuala Lumpur, Malaysia.
+    </p>
+
+    <h2>1.2 Core Architectural Pillars</h2>
+    <ol style="margin-left: 20px; margin-bottom: 16px;">
+      <li style="margin-bottom: 6px;">
+        <strong>MediateWise Documentation Engine:</strong> Automated document generation conforming to official international arbitral specifications (Confirmation Letters, Invoices, Receipts, Malaysian Immigration Visa Support Letters, and Certificates).
+      </li>
+      <li style="margin-bottom: 6px;">
+        <strong>4-Stage Registration Lifecycle:</strong> Gated delegation onboarding where university counsel cannot access Zoom breakout keys or oral hearings schedules until remittance verification and receipt issuance.
+      </li>
+      <li style="margin-bottom: 6px;">
+        <strong>Role-Based Hearing Matchup Matrix:</strong> Fine-grained schedule visibility enforcing competition rules (Admin/Bailiff full cross-matrix, Team-only pairings, Arbitrator-only judging sessions, Volunteer & Public Gallery strictly withheld).
+      </li>
+      <li>
+        <strong>Universal Live Communications (Chat):</strong> Real-time cross-role dispatch desk and secure channels for arbitral panels, session managers, and delegation helpdesks with audio alerts and urgent broadcast flags.
+      </li>
+    </ol>
+
+    <h2>1.3 Role Access Control & Permission Matrix</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Role</th>
+          <th>Portal Interface</th>
+          <th>Matchup Matrix Access</th>
+          <th>Scoring Module</th>
+          <th>Rule 39 Standings</th>
+          <th>MediateWise Documents</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Admin (OC)</strong></td>
+          <td>Admin Operations Console</td>
+          <td><span class="badge badge-success">Full Master View</span> (All 8 Teams, All Chambers)</td>
+          <td>Full Review & Disparity Override</td>
+          <td><span class="badge badge-success">Unrestricted</span></td>
+          <td>Generates & Issues All Official Letters, Invoices & Receipts</td>
+        </tr>
+        <tr>
+          <td><strong>Zoom Bailiff</strong></td>
+          <td>Zoom Operations Desk</td>
+          <td><span class="badge badge-success">Full Master View</span> (All Breakout Rooms)</td>
+          <td>Read-only Match Status</td>
+          <td><span class="badge badge-danger">Confidential</span></td>
+          <td>None</td>
+        </tr>
+        <tr>
+          <td><strong>Arbitrator</strong></td>
+          <td>Tribunal Bench Console</td>
+          <td><span class="badge badge-warning">Judging Schedule Only</span> (Seated hearings)</td>
+          <td>Vis 50-100 Evaluation Engine</td>
+          <td><span class="badge badge-danger">Confidential</span></td>
+          <td>Bench Briefs & Procedural Orders</td>
+        </tr>
+        <tr>
+          <td><strong>Team Counsel</strong></td>
+          <td>Delegation Portal</td>
+          <td><span class="badge badge-primary">Own Pairings Only</span> (4 General Rounds)</td>
+          <td>Locked during moot</td>
+          <td><span class="badge badge-danger">Confidential</span></td>
+          <td>Downloads Invoices, Receipts & Visa Letters</td>
+        </tr>
+        <tr>
+          <td><strong>Student Volunteer</strong></td>
+          <td>Session Manager Portal</td>
+          <td><span class="badge badge-danger">Strictly Withheld</span> (Rules 49 & 50)</td>
+          <td>Read-only Digital Timekeeper</td>
+          <td><span class="badge badge-danger">Confidential</span></td>
+          <td>Timekeeping Protocol Checklist</td>
+        </tr>
+        <tr>
+          <td><strong>Public Observer</strong></td>
+          <td>Gallery Portal</td>
+          <td><span class="badge badge-danger">Strictly Withheld</span> (Rules 49 & 50)</td>
+          <td>None</td>
+          <td><span class="badge badge-danger">Confidential</span></td>
+          <td>Public Stream Access</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>1.4 The 4-Stage Team Registration Lifecycle</h2>
+    
+    <div class="workflow-step">
+      <div class="step-tag">STAGE 1: DELEGATION INTENT & ROSTER SUBMISSION</div>
+      <p style="margin-top: 4px; margin-bottom: 2px;">
+        University delegation registers initial intent, faculty information, and registered oralists.
+      </p>
+      <div style="font-size: 11px; color: #64748b;">
+        <strong>Team Status:</strong> <code>Pending Review</code> • <strong>Payment Status:</strong> <code>Awaiting Invoice</code><br/>
+        <strong>Access Level:</strong> <span class="badge badge-danger">Restricted</span> — Hearing rooms, Zoom links, and Matchup Matrix are sealed.
+      </div>
+    </div>
+
+    <div class="workflow-step">
+      <div class="step-tag">STAGE 2: ADMIN REVIEW & PROVISIONAL CONFIRMATION</div>
+      <p style="margin-top: 4px; margin-bottom: 2px;">
+        Organising Committee validates delegation roster in the Admin Pipeline and issues provisional approval.
+      </p>
+      <div style="font-size: 11px; color: #64748b;">
+        <strong>Generated Artifacts:</strong> Official Confirmation Letter (Ref: <code>APVPM-2027-CONF-XXX</code>) + Tax Invoice (HK$780 / US$100).<br/>
+        <strong>Team Status:</strong> <code>Approved - Awaiting Payment</code> • <strong>Payment Status:</strong> <code>Invoice Issued / Unpaid</code>
+      </div>
+    </div>
+
+    <div class="workflow-step">
+      <div class="step-tag">STAGE 3: REMITTANCE & PAYMENT PROOF SUBMISSION</div>
+      <p style="margin-top: 4px; margin-bottom: 2px;">
+        Team remits HK$780 fee via Bank Wire / Telegraphic Transfer (Standard Chartered Bank HK) and uploads advice slip.
+      </p>
+      <div style="font-size: 11px; color: #64748b;">
+        <strong>Data Captured:</strong> Transaction Ref, Remittance Date, Payer/Institution Name, Advice PDF attachment, Notes.<br/>
+        <strong>Team Status:</strong> <code>Payment Proof Submitted</code> (Pending treasury reconciliation).
+      </div>
+    </div>
+
+    <div class="workflow-step">
+      <div class="step-tag">STAGE 4: ADMIN VERIFICATION & FULL CREDENTIAL ISSUANCE</div>
+      <p style="margin-top: 4px; margin-bottom: 2px;">
+        Admin checks bank ledger and clicks <em>"Verify Payment & Issue Official Receipt"</em>.
+      </p>
+      <div style="font-size: 11px; color: #64748b;">
+        <strong>Generated Artifacts:</strong> Serialized Official Payment Receipt (Ref: <code>REC-2027-XXX</code>).<br/>
+        <strong>Team Status:</strong> <code>Active</code> / <code>Confirmed</code> • <strong>Payment Status:</strong> <code>Paid in Full</code><br/>
+        <strong>Access Level:</strong> <span class="badge badge-success">Full Unrestricted Access Granted</span> — Zoom chamber keys unlocked, 4-hearing schedule unlocked, Oralist Certificates and Malaysian Visa Letters unlocked.
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ========================================== -->
+    <!-- SECTION 2: SYSTEM INSTRUCTIONS FOR CANVAS  -->
+    <!-- ========================================== -->
+    <div class="page-break"></div>
+    <h1>SECTION 2: SYSTEM INSTRUCTIONS & BEHAVIORAL PROMPTS</h1>
+    <p>
+      Use the system instructions below as the prompt configuration for any Canvas agent or LLM generating documents or maintaining logic for the AIAC APAC Vis Pre-Moot platform:
+    </p>
+
+    <pre><code># SYSTEM INSTRUCTIONS: AIAC APAC VIS PRE-MOOT 2027 PLATFORM
+
+You are the Lead Systems Architect and Full-Stack Engineer for the Asia Pacific Vis Pre-Moot 2027 (AIAC APAC Vis Pre-Moot) Portal. You must adhere strictly to the following domain constraints and operational protocols:
+
+## 1. Domain Governance & Rules
+- Governing Rules: Official Willem C. Vis International Commercial Arbitration Moot Rules & AIAC APAC Pre-Moot Handbook (Chairs: Director Example One & Director Example Two).
+- Scoring Rubric: Official 50-100 scale per oralist across five 20-point rubrics:
+  1. Legal Analysis & Application of CISG (20 pts)
+  2. Understanding of UNCITRAL Arbitral Procedure (20 pts)
+  3. Responsiveness to Tribunal Inquiries (20 pts)
+  4. Court Demeanor & Professional Advocacy (20 pts)
+  5. Time Management & Rebuttal / Surrebuttal (20 pts)
+- Rule 38 Disparity Rule: If two arbitrators differ by >= 15 points on the same team, highlight for OC reconciliation.
+- Rule 39 Confidentiality: Standings, rankings, and individual oralist scores are strictly confidential and withheld from teams, arbitrators, volunteers, and the public until the pre-moot concludes.
+
+## 2. Matchup Matrix & Hearing Schedule Access Boundary
+- When activeRole is 'admin' OR 'bailiff':
+  - Render the complete Master Schedule and Cross-Pairing Matrix across all 8 universities, all chambers, and all rounds.
+- When activeRole is 'team':
+  - Display strictly their own university's 4 scheduled preliminary hearings (2 as Claimant, 2 as Respondent).
+  - Cross-pairings between other universities MUST be withheld/hidden under Rule 49 to prevent advance scouting.
+- When activeRole is 'arbitrator':
+  - Display strictly the hearings where this specific arbitrator is seated on the tribunal bench (Presiding Chair or Co-Arbitrator).
+- When activeRole is 'volunteer' OR 'observer':
+  - The Matchup Matrix must be COMPLETELY HIDDEN from the navigation bar.
+  - Any direct navigation must render an official Rule 49/50 Confidentiality Notice blocking access.
+
+## 3. Team Registration & Invoicing Cycle
+- University teams must transition through the 4-stage lifecycle:
+  1. "Pending Review": Registered intent; restricted access.
+  2. "Approved - Awaiting Payment": Admin approved; Confirmation Letter + HK$780 Invoice issued.
+  3. "Payment Proof Submitted": Team submitted bank advice slip; awaiting OC bank reconciliation.
+  4. "Active" / "Confirmed": Admin verified remittance and issued Payment Receipt. ONLY NOW are full credentials, Zoom keys, and 4-hearing schedule unlocked.
+- Do NOT bypass payment verification. Do not grant full credentials without Admin reconciliation.
+
+## 4. Live Communications (Chat)
+- Maintain persistent floating Live Comms Desk accessible to all 6 roles.
+- Support 4 core channels:
+  1. OC Official Broadcasts (all roles)
+  2. Arbitral Tribunal Deliberations (admin, arbitrator)
+  3. Session Managers & Zoom Bailiffs (admin, volunteer, bailiff)
+  4. Team Counsel Helpdesk (admin, team, volunteer, arbitrator)
+- Include urgent broadcast alerts, audio notifications, and search.</code></pre>
+
+    <div class="divider"></div>
+
+    <!-- ========================================== -->
+    <!-- SECTION 3: CODE PACKET & CORE MODULES      -->
+    <!-- ========================================== -->
+    <div class="page-break"></div>
+    <h1>SECTION 3: TECHNICAL CODE PACKET</h1>
+
+    <h2>3.1 TypeScript Domain Models (`types.ts`)</h2>
+    <pre><code>export type Role = 'admin' | 'arbitrator' | 'team' | 'volunteer' | 'bailiff' | 'observer';
+
+export type PaymentStatus = 
+  | 'Awaiting Invoice'
+  | 'Invoice Issued / Unpaid'
+  | 'Payment Proof Submitted'
+  | 'Paid in Full' 
+  | 'Fee Shortfall (Bank/PayPal)' 
+  | 'Balance Outstanding' 
+  | 'Fee Waiver / Supported';
+
+export type TeamRegistrationStatus = 
+  | 'Pending Review'
+  | 'Approved - Awaiting Payment'
+  | 'Payment Proof Submitted'
+  | 'Active'
+  | 'Confirmed'
+  | 'Eliminated'
+  | 'Winner';
+
+export interface PaymentProof {
+  transactionRef: string;
+  paymentMethod: 'Bank Wire / Telegraphic Transfer' | 'Credit Card' | 'PayPal' | 'University Direct Transfer';
+  amountHKD: number;
+  paymentDate: string;
+  payerName: string;
+  receiptFileName?: string;
+  submittedAt: string;
+  notes?: string;
+}
+
+export interface Oralist {
+  id: string;
+  name: string;
+  email?: string;
+  assignedSide: 'Claimant' | 'Respondent' | 'Both';
+  preferredSpeakerOrder?: 1 | 2;
+  individualScores?: number[];
+  averageScore?: number;
+}
+
+export interface Team {
+  id: string;
+  teamCode: string; // e.g. "AP-101"
+  institution: string;
+  country: string;
+  flagEmoji: string;
+  coachName: string;
+  contactPersonName: string;
+  contactPersonEmail: string;
+  oralists: Oralist[];
+  status: TeamRegistrationStatus;
+  paymentStatus: PaymentStatus;
+  amountReceivedHKD: number;
+  invoiceNumber?: string;
+  invoiceIssuedAt?: string;
+  confirmationLetterNumber?: string;
+  paymentReceiptNumber?: string;
+  paymentVerifiedAt?: string;
+  paymentProof?: PaymentProof;
+  qualifiedForRoundOf32?: boolean;
+  divisionTag?: string;
+  matchesPlayed: number;
+  wins: number;
+  losses: number;
+  totalOralScore: number;
+  averageOralScore: number;
+  averageScorePerArbitrator: number;
+  rank: number;
+}
+
+export interface HearingMatchup {
+  id: string;
+  round: 'Round 1' | 'Round 2' | 'Round 3' | 'Round 4' | 'Quarter-Final' | 'Semi-Final' | 'Grand Final';
+  claimantTeamId: string;
+  respondentTeamId: string;
+  chamberName: string;
+  scheduledTime: string;
+  virtualRoomUrl: string;
+  zoomBreakoutRoom: string;
+  sessionManagerId: string;
+  status: 'Scheduled' | 'Live Hearing' | 'Deliberation' | 'Scores Submitted' | 'Verified';
+  tribunal: {
+    presidingArbitratorId: string;
+    coArbitrator1Id: string;
+    coArbitrator2Id: string;
+    spareArbitrator1Id?: string;
+  };
+  scoresSubmittedBy: string[];
+}</code></pre>
+
+    <h2>3.2 MediateWise Official Document Generator Engine (`documentGenerator.ts`)</h2>
+    <pre><code>import { Team } from '../types';
+
+export interface DocumentMeta {
+  title: string;
+  documentType: 'Confirmation Letter' | 'Invoice' | 'Receipt' | 'Visa Support Letter' | 'Certificate';
+  serialNumber: string;
+  date: string;
+  recipientName: string;
+  recipientInstitution: string;
+  htmlContent: string;
+}
+
+const LETTERHEAD_HTML = `
+  &lt;div style="border-bottom: 2px solid #b45309; padding-bottom: 16px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; font-family: 'Times New Roman', serif;"&gt;
+    &lt;div&gt;
+      &lt;div style="font-size: 20px; font-weight: bold; color: #0f172a; letter-spacing: 1px;"&gt;AIAC • ASIA PACIFIC VIS PRE-MOOT 2027&lt;/div&gt;
+      &lt;div style="font-size: 11px; color: #64748b; text-transform: uppercase;"&gt;Under the Auspices of the Asian International Arbitration Centre (AIAC)&lt;/div&gt;
+      &lt;div style="font-size: 10px; color: #b45309; font-weight: 600; margin-top: 2px;"&gt;Co-Chairs: Director Example One & Director Example Two • Kuala Lumpur & Virtual Chambers&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div style="text-align: right; font-size: 10px; color: #475569; font-family: monospace;"&gt;
+      &lt;div&gt;REGISTRY: KL-MAXWELL-2027&lt;/div&gt;
+      &lt;div&gt;CONFIDENTIAL & PRIVILEGED&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+`;
+
+export function generateConfirmationLetter(team: Team): DocumentMeta {
+  const serial = team.confirmationLetterNumber || `APVPM-2027-CONF-${team.teamCode}`;
+  const dateStr = team.invoiceIssuedAt || new Date().toLocaleDateString('en-GB');
+
+  const html = `
+    &lt;div style="font-family: 'Georgia', serif; color: #1e293b; line-height: 1.6; font-size: 13px; max-width: 800px; margin: auto; padding: 20px;"&gt;
+      ${LETTERHEAD_HTML}
+      &lt;div style="display: flex; justify-content: space-between; margin-bottom: 20px; font-size: 11px;"&gt;
+        &lt;div&gt;
+          &lt;strong&gt;TO:&lt;/strong&gt;&lt;br/&gt;
+          Dean & Faculty of Law&lt;br/&gt;
+          &lt;strong&gt;${team.institution}&lt;/strong&gt;&lt;br/&gt;
+          Attention: ${team.contactPersonName} (${team.contactPersonEmail})&lt;br/&gt;
+          Coach: ${team.coachName} • Country: ${team.country}
+        &lt;/div&gt;
+        &lt;div style="text-align: right;"&gt;
+          &lt;strong&gt;Date:&lt;/strong&gt; ${dateStr}&lt;br/&gt;
+          &lt;strong&gt;Confirmation Ref:&lt;/strong&gt; ${serial}&lt;br/&gt;
+          &lt;strong&gt;Team Code:&lt;/strong&gt; &lt;span style="font-family: monospace; font-size: 14px; font-weight: bold; color: #b45309;"&gt;${team.teamCode}&lt;/span&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div style="font-size: 14px; font-weight: bold; text-decoration: underline; text-align: center; margin: 20px 0;"&gt;
+        PROVISIONAL ACCEPTANCE & REGISTRATION CONFIRMATION: 2027 VIS PRE-MOOT
+      &lt;/div&gt;
+
+      &lt;p&gt;Dear Faculty Members and Team Counsel,&lt;/p&gt;
+      &lt;p&gt;On behalf of the Organising Committee of the Asia Pacific Vis Pre-Moot 2027 and the Asian International Arbitration Centre (AIAC), we are pleased to confirm the &lt;strong&gt;provisional acceptance&lt;/strong&gt; of the delegation representing &lt;strong&gt;${team.institution}&lt;/strong&gt;.&lt;/p&gt;
+      
+      &lt;p&gt;Your delegation has been provisionally scheduled across 4 General Rounds. To secure formal accreditation and unlock Zoom chamber keys, please remit the official registration fee of &lt;strong&gt;HK$780.00 (approx. US$100.00)&lt;/strong&gt; as outlined in Invoice Ref: &lt;code&gt;INV-2027-${team.teamCode}&lt;/code&gt;.&lt;/p&gt;
+
+      &lt;div style="background: #f8fafc; border-left: 4px solid #b45309; padding: 12px; margin: 16px 0;"&gt;
+        &lt;strong&gt;Registered Delegates:&lt;/strong&gt;
+        &lt;ul style="margin: 6px 0 0 16px; padding: 0;"&gt;
+          ${team.oralists.map(o => `&lt;li&gt;${o.name} (${o.assignedSide} Counsel)&lt;/li&gt;`).join('')}
+        &lt;/ul&gt;
+      &lt;/div&gt;
+
+      &lt;p&gt;Yours sincerely,&lt;/p&gt;
+      &lt;div style="margin-top: 24px; font-weight: bold;"&gt;
+        Director Example One & Director Example Two&lt;br/&gt;
+        &lt;span style="font-size: 11px; font-weight: normal; color: #64748b;"&gt;Co-Directors, Asia Pacific Vis Pre-Moot Organising Committee&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  `;
+
+  return {
+    title: `Provisional Confirmation Letter - ${team.teamCode}`,
+    documentType: 'Confirmation Letter',
+    serialNumber: serial,
+    date: dateStr,
+    recipientName: team.contactPersonName,
+    recipientInstitution: team.institution,
+    htmlContent: html,
+  };
+}
+
+export function generateOfficialInvoice(team: Team): DocumentMeta {
+  const serial = team.invoiceNumber || `INV-2027-${team.teamCode}`;
+  const dateStr = team.invoiceIssuedAt || new Date().toLocaleDateString('en-GB');
+
+  const html = `
+    &lt;div style="font-family: 'Georgia', serif; color: #1e293b; line-height: 1.6; font-size: 13px; max-width: 800px; margin: auto; padding: 20px;"&gt;
+      ${LETTERHEAD_HTML}
+      &lt;div style="display: flex; justify-content: space-between; margin-bottom: 20px;"&gt;
+        &lt;div&gt;
+          &lt;span style="font-size: 20px; font-weight: bold; color: #0f172a;"&gt;TAX INVOICE&lt;/span&gt;&lt;br/&gt;
+          &lt;strong&gt;Invoice Ref:&lt;/strong&gt; ${serial}&lt;br/&gt;
+          &lt;strong&gt;Issue Date:&lt;/strong&gt; ${dateStr}
+        &lt;/div&gt;
+        &lt;div style="text-align: right; font-size: 11px;"&gt;
+          &lt;strong&gt;BILLED TO:&lt;/strong&gt;&lt;br/&gt;
+          ${team.institution}&lt;br/&gt;
+          Attn: ${team.contactPersonName}&lt;br/&gt;
+          Team Code: &lt;strong&gt;${team.teamCode}&lt;/strong&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;table style="width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 12px;"&gt;
+        &lt;thead&gt;
+          &lt;tr style="background: #0f172a; color: white;"&gt;
+            &lt;th style="padding: 10px; text-align: left;"&gt;Item Description&lt;/th&gt;
+            &lt;th style="padding: 10px; text-align: center;"&gt;Delegates&lt;/th&gt;
+            &lt;th style="padding: 10px; text-align: right;"&gt;Amount (HKD)&lt;/th&gt;
+          &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+          &lt;tr style="border-bottom: 1px solid #e2e8f0;"&gt;
+            &lt;td style="padding: 12px;"&gt;
+              &lt;strong&gt;Asia Pacific Vis Pre-Moot 2027 University Delegation Entry Fee&lt;/strong&gt;&lt;br/&gt;
+              &lt;span style="font-size: 10px; color: #64748b;"&gt;Includes 4 Oral Hearings, Appendix 1 Arbitral Feedback, Inclusivity Support & Digital Accreditation&lt;/span&gt;
+            &lt;/td&gt;
+            &lt;td style="padding: 12px; text-align: center;"&gt;${team.oralists.length} Oralists&lt;/td&gt;
+            &lt;td style="padding: 12px; text-align: right; font-weight: bold;"&gt;HK$780.00&lt;/td&gt;
+          &lt;/tr&gt;
+          &lt;tr style="background: #f8fafc; font-weight: bold;"&gt;
+            &lt;td colspan="2" style="padding: 12px; text-align: right;"&gt;TOTAL PAYABLE:&lt;/td&gt;
+            &lt;td style="padding: 12px; text-align: right; color: #b45309; font-size: 15px;"&gt;HK$780.00&lt;/td&gt;
+          &lt;/tr&gt;
+        &lt;/tbody&gt;
+      &lt;/table&gt;
+
+      &lt;div style="background: #fffbeb; border: 1px solid #fef3c7; border-radius: 8px; padding: 14px; margin-top: 20px; font-size: 11px;"&gt;
+        &lt;strong style="color: #92400e;"&gt;REMITTANCE INSTRUCTIONS (Standard Chartered Bank Hong Kong):&lt;/strong&gt;
+        &lt;div style="margin-top: 6px; font-family: monospace;"&gt;
+          Beneficiary: Asia Pacific Vis Pre-Moot Secretariat&lt;br/&gt;
+          Bank: Standard Chartered Bank (Hong Kong) Limited&lt;br/&gt;
+          SWIFT Code: SCBLHKHHXXX | Branch Clearing Code: 003&lt;br/&gt;
+          Account No: 000-0-555000-0 (placeholder, not a real account)&lt;br/&gt;
+          Mandatory Payment Reference: &lt;strong&gt;${team.teamCode} - ${team.country}&lt;/strong&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  `;
+
+  return {
+    title: `Official Invoice - ${team.teamCode}`,
+    documentType: 'Invoice',
+    serialNumber: serial,
+    date: dateStr,
+    recipientName: team.contactPersonName,
+    recipientInstitution: team.institution,
+    htmlContent: html,
+  };
+}
+
+export function generatePaymentReceipt(team: Team): DocumentMeta {
+  const serial = team.paymentReceiptNumber || `REC-2027-${team.teamCode}`;
+  const dateStr = team.paymentVerifiedAt || new Date().toLocaleDateString('en-GB');
+
+  const html = `
+    &lt;div style="font-family: 'Georgia', serif; color: #1e293b; line-height: 1.6; font-size: 13px; max-width: 800px; margin: auto; padding: 20px;"&gt;
+      ${LETTERHEAD_HTML}
+      &lt;div style="display: flex; justify-content: space-between; margin-bottom: 20px;"&gt;
+        &lt;div&gt;
+          &lt;span style="font-size: 20px; font-weight: bold; color: #047857;"&gt;OFFICIAL PAYMENT RECEIPT&lt;/span&gt;&lt;br/&gt;
+          &lt;strong&gt;Receipt No:&lt;/strong&gt; ${serial}&lt;br/&gt;
+          &lt;strong&gt;Reconciled Date:&lt;/strong&gt; ${dateStr}
+        &lt;/div&gt;
+        &lt;div style="text-align: right; font-size: 11px;"&gt;
+          &lt;strong&gt;RECEIVED FROM:&lt;/strong&gt;&lt;br/&gt;
+          ${team.institution}&lt;br/&gt;
+          Delegation Code: &lt;strong&gt;${team.teamCode}&lt;/strong&gt;&lt;br/&gt;
+          Payment Method: ${team.paymentProof?.paymentMethod || 'Bank Wire'}
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div style="background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 8px; padding: 16px; margin: 20px 0; text-align: center;"&gt;
+        &lt;div style="font-size: 12px; color: #065f46; text-transform: uppercase; font-weight: bold;"&gt;Amount Received in Full&lt;/div&gt;
+        &lt;div style="font-size: 28px; font-weight: bold; color: #047857; font-family: monospace;"&gt;HK$780.00&lt;/div&gt;
+        &lt;div style="font-size: 11px; color: #047857; margin-top: 4px;"&gt;Transaction Reference: ${team.paymentProof?.transactionRef || 'SCB-RECONCILED'}&lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;p&gt;The Asia Pacific Vis Pre-Moot Organising Committee acknowledges receipt of full payment for registration fees. &lt;strong&gt;Full competition credentials, Zoom break-out chamber keys, and the 4-hearing general rounds schedule are now unlocked.&lt;/strong&gt;&lt;/p&gt;
+
+      &lt;div style="margin-top: 40px; display: flex; justify-content: space-between; align-items: flex-end;"&gt;
+        &lt;div&gt;
+          &lt;div style="font-family: monospace; font-size: 11px; color: #047857; font-weight: bold;"&gt;[VERIFIED & STAMPED BY TREASURY DIRECTORATE]&lt;/div&gt;
+          &lt;div style="font-size: 10px; color: #64748b;"&gt;AIAC APAC Vis Pre-Moot Organising Secretariat&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div style="text-align: right; font-size: 11px; font-weight: bold;"&gt;
+          Director Example One & Director Example Two&lt;br/&gt;
+          &lt;span style="font-weight: normal; color: #64748b;"&gt;Co-Directors&lt;/span&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  `;
+
+  return {
+    title: `Official Receipt - ${team.teamCode}`,
+    documentType: 'Receipt',
+    serialNumber: serial,
+    date: dateStr,
+    recipientName: team.contactPersonName,
+    recipientInstitution: team.institution,
+    htmlContent: html,
+  };
+}</code></pre>
+
+    <h2>3.3 Role-Based Matchup Matrix Security Guardrail (`Matchups.tsx`)</h2>
+    <pre><code>// 1. Role-based visibility flags
+const isMasterViewer = activeRole === 'admin' || activeRole === 'bailiff';
+const isTeam = activeRole === 'team';
+const isArbitrator = activeRole === 'arbitrator';
+const isRestrictedRole = activeRole === 'volunteer' || activeRole === 'observer';
+
+// 2. Strict Access Control for Student Volunteers and Public Gallery
+if (isRestrictedRole) {
+  return (
+    &lt;div className="max-w-2xl mx-auto px-4 py-20 text-center"&gt;
+      &lt;h2 className="text-2xl font-bold font-serif"&gt;
+        Matchup Matrix Withheld for ${activeRole === 'volunteer' ? 'Student Volunteers' : 'Public Gallery'}
+      &lt;/h2&gt;
+      &lt;p className="text-xs text-slate-500 mt-2"&gt;
+        Under Rules 49 & 50 of the official Willem C. Vis & AIAC APAC Pre-Moot Handbook, the preliminary round 
+        matrix is strictly confidential to protect tribunal neutrality and prevent unauthorized scouting.
+      &lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+
+// 3. Matchup dataset scoping per role
+const roleScopedMatchups = matchups.filter((m) => {
+  // Admin & Zoom Bailiff: See all matchups across all chambers and rounds
+  if (isMasterViewer) return true;
+  
+  // University Team: Only hearings where team argues as Claimant or Respondent
+  if (isTeam) {
+    return m.claimantTeamId === activeTeam?.id || m.respondentTeamId === activeTeam?.id;
+  }
+  
+  // Arbitrator: Only hearings where seated on bench as Presiding Chair or Co-Arbitrator
+  if (isArbitrator) {
+    return (
+      m.tribunal.presidingArbitratorId === activeArb?.id ||
+      m.tribunal.coArbitrator1Id === activeArb?.id ||
+      m.tribunal.coArbitrator2Id === activeArb?.id ||
+      m.tribunal.spareArbitrator1Id === activeArb?.id
+    );
+  }
+  return false;
+});</code></pre>
+
+    <div class="divider"></div>
+    <div style="text-align: center; font-size: 11px; color: #94a3b8; font-family: 'JetBrains Mono', monospace; padding: 20px 0;">
+      END OF DOCUMENT • AIAC ASIA PACIFIC VIS PRE-MOOT 2027 • DIVERSITY • DIGNITY • UNITY
+    </div>
+
+  </div>
+
+  <script>
+    function downloadMarkdown() {
+      const text = document.body.innerText;
+      const blob = new Blob([text], { type: 'text/markdown' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'AIAC_APAC_Vis_PreMoot_2027_Canvas_Packet.md';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>

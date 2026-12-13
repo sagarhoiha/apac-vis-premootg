@@ -1,0 +1,40 @@
+---
+description: AIAC APAC Vis Pre-Moot 2027 — Non-Google Ecosystem (Cursor + Grok, Supabase, Vercel, xAI) Engineering & Design Constitution
+globs: ["**/*.ts", "**/*.tsx", "**/*.sql", "**/*.md"]
+alwaysApply: true
+---
+
+# AIAC APAC Vis Pre-Moot 2027 — Project Rules for Cursor + Grok
+
+## 1. Non-Google Cloud Stack Standard
+- **Frontend:** React 19 + TypeScript + Tailwind CSS v4 + Vite hosted on **Vercel** (with automatic Pull Request Preview URLs).
+- **Database, Auth, Realtime & Storage:** **Supabase** (Managed PostgreSQL with strict Row Level Security `RLS`, Supabase Auth with JWT `app_metadata` roles, Supabase Realtime for live Comms & Chat, and private Supabase Storage buckets for Payment Proofs & Certificates).
+- **Backend API:** Express / TypeScript Node service (hosted on **Render / Railway** or Vercel Serverless Functions). All privileged actions, payment verification, team activation checks, recusal transactions, and AI calls execute server-side.
+- **AI Engine:** **xAI Grok API** (`https://api.x.ai/v1`, OpenAI-compatible SDK) called **strictly server-side** using `process.env.XAI_API_KEY`. Never expose `XAI_API_KEY` or `SUPABASE_SERVICE_ROLE_KEY` in client code (`VITE_*`).
+- **Email & Observability:** **Resend** for transactional notifications (invoices, payment receipts, credential invites, recusal notices, certificates) + **Sentry** + **Better Stack / UptimeRobot** powering the Master Website Administrator Health Console.
+
+## 2. Monochrome Legal Editorial UX & Radical Role Simplicity
+- **Visual System:** Pure White `#FFFFFF` canvas, Dark Ink `#0A0A0A` (`neutral-950`) typography and structural borders, restrained neutral greys (`neutral-50`, `neutral-200`, `neutral-300`, `neutral-600`), and crimson (`red-50/300/900`) strictly for validation errors or critical alerts.
+- **Typography:** Serif headings (`font-serif font-semibold`), neutral sans body (`font-sans`), uppercase monospace metadata/serials/statuses (`font-mono text-[10px]-[11px] uppercase tracking-wider`).
+- **Zero Bloat:** No pill badge clutter (`rounded-full` avoided on tags/buttons), no gradients, no pulsing live dots, no `window.alert` or `window.open`.
+- **Zero External Competition Branding:** Every title, serial prefix, and letterhead belongs exclusively to **AIAC Asia Pacific Vis Pre-Moot 2027** (editable via `SiteHeaderConfig`).
+- **Role Simplicity vs. Admin Power:** Keep University Team, Arbitrator, and Zoom Session Manager portals ultra-clean, focused, and clutter-free, while giving Admins full command over every tournament phase, chat channel, document, access rule, and schedule override—plus the pinnable/resizable/floating `AdminControlRail`.
+
+## 3. Non-Negotiable Domain & Security Invariants
+1. **Individual Auth & Payment-Gated Onboarding:**
+   - Every university team member (2–20 members) must have a unique email registered at signup, with 1 designated Primary Member.
+   - `Pending Review`: Nobody can log in.
+   - `Approved - Awaiting Payment` / `Payment Proof Submitted`: Primary Contact ONLY may activate/log in to view Confirmation/Invoice and upload Payment Proof. Individual members remain locked.
+   - `Active / Confirmed` (verified payment `>= HK$720` or Fee Waiver): Individual members may activate/log in **only if effective Team Access Policy is `all_members`**.
+2. **Global + Per-Team `Primary Member Only` Override:**
+   - Resolved server-side and in PostgreSQL RLS: `team.member_access_override` (`all_members | primary_only`) overrides `access_settings.global_team_member_access`.
+3. **Rule 39 Confidentiality:**
+   - Preliminary standings and other tribunals' raw scoresheets are strictly **Admin / Master Admin only** (enforced by PostgreSQL RLS AND server routes).
+4. **Bidirectional Arbitrator Recusal & Reinstatement:**
+   - Support all 9 canonical states including Arbitrator "Changed My Mind — Request Reinstatement" and Admin Master Direct Override, executed inside atomic PostgreSQL transactions.
+5. **Post-Competition Certificates of Participation:**
+   - Unlocked automatically in `Awards & Close-out` phase (or via Admin manual override), integrated into the 5-category Admin Document Suite with Batch Team Release and Per-Member Release, and self-service download inside the Team Portal.
+6. **Sandbox Testing Lockout:**
+   - Demo/auto-populated testing credentials must NEVER be active in production (`NODE_ENV === 'production'`).
+7. **Plain-English Mentorship:**
+   - Always explain infrastructure steps, SQL migrations, environment variables, and GitHub releases in friendly, plain English for the website owner/designer.

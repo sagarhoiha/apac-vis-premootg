@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 440" width="100%" height="100%">
+  <defs>
+    <path id="textPathTop" d="M 50,200 A 150,150 0 0,1 350,200" />
+    <path id="textPathBottomInner" d="M 70,250 A 130,130 0 0,0 330,250" />
+    <path id="textPathBottomOuter" d="M 45,260 A 155,155 0 0,0 355,260" />
+    <linearGradient id="waterGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="50%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#1e3a8a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Title Top -->
+  <text text-anchor="middle" x="200" y="32" font-family="'Times New Roman', Georgia, serif" font-size="22" font-weight="bold" fill="#1e3a8a" letter-spacing="3">ASIA PACIFIC VIS</text>
+  <text text-anchor="middle" x="200" y="58" font-family="'Times New Roman', Georgia, serif" font-size="22" font-weight="bold" fill="#1e3a8a" letter-spacing="4">PRE MOOT</text>
+
+  <!-- Flag Ring / Circle Border -->
+  <circle cx="200" cy="230" r="150" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  
+  <!-- Stylized Flags Ring Segments -->
+  <g transform="translate(200, 230)">
+    <!-- 28 stylized flag pill dots around the perimeter -->
+    <!-- Top hemisphere flags -->
+    <rect x="-12" y="-154" width="24" height="10" rx="2" fill="#ef4444" stroke="#ffffff" stroke-width="1"/>
+    <rect x="25" y="-150" width="24" height="10" rx="2" fill="#3b82f6" stroke="#ffffff" stroke-width="1" transform="rotate(13)"/>
+    <rect x="60" y="-140" width="24" height="10" rx="2" fill="#10b981" stroke="#ffffff" stroke-width="1" transform="rotate(26)"/>
+    <rect x="92" y="-123" width="24" height="10" rx="2" fill="#f59e0b" stroke="#ffffff" stroke-width="1" transform="rotate(39)"/>
+    <rect x="119" y="-98" width="24" height="10" rx="2" fill="#ef4444" stroke="#ffffff" stroke-width="1" transform="rotate(52)"/>
+    <rect x="137" y="-68" width="24" height="10" rx="2" fill="#1e3a8a" stroke="#ffffff" stroke-width="1" transform="rotate(65)"/>
+    <rect x="146" y="-35" width="24" height="10" rx="2" fill="#10b981" stroke="#ffffff" stroke-width="1" transform="rotate(78)"/>
+    <rect x="146" y="0" width="24" height="10" rx="2" fill="#ef4444" stroke="#ffffff" stroke-width="1" transform="rotate(91)"/>
+    <rect x="137" y="35" width="24" height="10" rx="2" fill="#f59e0b" stroke="#ffffff" stroke-width="1" transform="rotate(104)"/>
+    <rect x="118" y="68" width="24" height="10" rx="2" fill="#3b82f6" stroke="#ffffff" stroke-width="1" transform="rotate(117)"/>
+    <rect x="90" y="96" width="24" height="10" rx="2" fill="#ef4444" stroke="#ffffff" stroke-width="1" transform="rotate(130)"/>
+    <rect x="56" y="118" width="24" height="10" rx="2" fill="#10b981" stroke="#ffffff" stroke-width="1" transform="rotate(143)"/>
+    <rect x="18" y="132" width="24" height="10" rx="2" fill="#1e3a8a" stroke="#ffffff" stroke-width="1" transform="rotate(156)"/>
+    
+    <!-- Left hemisphere flags -->
+    <rect x="-42" y="-150" width="24" height="10" rx="2" fill="#f59e0b" stroke="#ffffff" stroke-width="1" transform="rotate(-13)"/>
+    <rect x="-75" y="-140" width="24" height="10" rx="2" fill="#ef4444" stroke="#ffffff" stroke-width="1" transform="rotate(-26)"/>
+    <rect x="-106" y="-123" width="24" height="10" rx="2" fill="#1e3a8a" stroke="#ffffff" stroke-width="1" transform="rotate(-39)"/>
+    <rect x="-132" y="-98" width="24" height="10" rx="2" fill="#10b981" stroke="#ffffff" stroke-width="1" transform="rotate(-52)"/>
+    <rect x="-149" y="-68" width="24" height="10" rx="2" fill="#ef4444" stroke="#ffffff" stroke-width="1" transform="rotate(-65)"/>
+    <rect x="-156" y="-35" width="24" height="10" rx="2" fill="#3b82f6" stroke="#ffffff" stroke-width="1" transform="rotate(-78)"/>
+    <rect x="-156" y="0" width="24" height="10" rx="2" fill="#f59e0b" stroke="#ffffff" stroke-width="1" transform="rotate(-91)"/>
+    <rect x="-147" y="35" width="24" height="10" rx="2" fill="#10b981" stroke="#ffffff" stroke-width="1" transform="rotate(-104)"/>
+    <rect x="-128" y="68" width="24" height="10" rx="2" fill="#ef4444" stroke="#ffffff" stroke-width="1" transform="rotate(-117)"/>
+    <rect x="-100" y="96" width="24" height="10" rx="2" fill="#1e3a8a" stroke="#ffffff" stroke-width="1" transform="rotate(-130)"/>
+    <rect x="-66" y="118" width="24" height="10" rx="2" fill="#f59e0b" stroke="#ffffff" stroke-width="1" transform="rotate(-143)"/>
+    <rect x="-28" y="132" width="24" height="10" rx="2" fill="#10b981" stroke="#ffffff" stroke-width="1" transform="rotate(-156)"/>
+  </g>
+
+  <!-- World Map Silhouette Background -->
+  <g fill="#d1d5db" opacity="0.6">
+    <ellipse cx="140" cy="180" rx="35" ry="20" />
+    <ellipse cx="230" cy="170" rx="45" ry="25" />
+    <ellipse cx="270" cy="220" rx="25" ry="20" />
+    <ellipse cx="180" cy="190" rx="20" ry="15" />
+    <ellipse cx="220" cy="225" rx="15" ry="10" />
+  </g>
+
+  <!-- Dragon Boats & Paddlers -->
+  <!-- Left Boat: Green Dragon Boat with Paddler -->
+  <g id="dragonBoatGreen">
+    <!-- Dragon Head Left -->
+    <path d="M 85,215 C 75,200 80,185 92,192 C 96,195 95,202 92,206 C 96,206 102,200 106,208 C 104,215 95,225 85,215 Z" fill="#16a34a"/>
+    <!-- Paddler 1 Head -->
+    <circle cx="150" cy="180" r="12" fill="#16a34a"/>
+    <!-- Paddler 1 Body & Arm holding paddle -->
+    <path d="M 148,192 C 140,205 130,225 125,235 L 140,240 C 145,230 155,210 162,200 Z" fill="#16a34a"/>
+    <!-- Paddle Green -->
+    <line x1="162" y1="195" x2="175" y2="245" stroke="#16a34a" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="178" cy="248" rx="8" ry="14" fill="#16a34a" transform="rotate(-15 178 248)"/>
+    <!-- Boat Hull Green -->
+    <path d="M 85,225 C 105,245 160,250 190,245 C 185,240 130,238 100,228 Z" fill="#16a34a"/>
+  </g>
+
+  <!-- Right Boat: Deep Blue / Purple Dragon Boat with Paddler -->
+  <g id="dragonBoatBlue">
+    <!-- Dragon Head Right -->
+    <path d="M 315,215 C 325,200 320,185 308,192 C 304,195 305,202 308,206 C 304,206 298,200 294,208 C 296,215 305,225 315,215 Z" fill="#312e81"/>
+    <!-- Paddler 2 Head -->
+    <circle cx="230" cy="172" r="14" fill="#312e81"/>
+    <!-- Paddler 2 Body & Arm -->
+    <path d="M 232,186 C 242,198 255,218 260,230 L 246,236 C 240,224 228,205 218,194 Z" fill="#312e81"/>
+    <!-- Paddle Blue -->
+    <line x1="220" y1="195" x2="202" y2="245" stroke="#312e81" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="200" cy="248" rx="8" ry="14" fill="#312e81" transform="rotate(15 200 248)"/>
+    <!-- Boat Hull Blue -->
+    <path d="M 315,225 C 295,245 240,250 210,245 C 215,240 270,238 300,228 Z" fill="#312e81"/>
+  </g>
+
+  <!-- Water Waves Beneath Boats -->
+  <!-- Green Wave (Left) -->
+  <path d="M 80,260 Q 105,248 130,260 T 180,260 T 200,260" fill="none" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 85,272 Q 110,260 135,272 T 185,272 T 200,272" fill="none" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/>
+  <!-- Blue Wave (Right) -->
+  <path d="M 200,260 Q 225,248 250,260 T 300,260 T 320,260" fill="none" stroke="#1e3a8a" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 200,272 Q 225,260 250,272 T 300,272 T 315,272" fill="none" stroke="#1e3a8a" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Curved Bottom Slogans -->
+  <!-- Inner Curve: DIVERSITY - DIGNITY - UNITY -->
+  <path id="curveInner" d="M 70,300 Q 200,380 330,300" fill="none"/>
+  <text font-family="'Times New Roman', Georgia, serif" font-size="14" font-weight="bold" fill="#9d174d" letter-spacing="3">
+    <textPath href="#curveInner" startOffset="50%" text-anchor="middle">
+      DIVERSITY • DIGNITY • UNITY
+    </textPath>
+  </text>
+
+  <!-- Outer Curve: AN INCLUSIVE LEARNING JOURNEY FOR ALL -->
+  <path id="curveOuter" d="M 40,320 Q 200,430 360,320" fill="none"/>
+  <text font-family="'Times New Roman', Georgia, serif" font-size="13" font-weight="bold" fill="#831843" letter-spacing="2.5">
+    <textPath href="#curveOuter" startOffset="50%" text-anchor="middle">
+      AN INCLUSIVE LEARNING JOURNEY FOR ALL
+    </textPath>
+  </text>
+</svg>
